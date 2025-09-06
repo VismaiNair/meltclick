@@ -1,14 +1,8 @@
-let clickButton = document.getElementById("click-button");
-let clickDisplayer = document.getElementById("clicks");
 let soundButton = document.getElementById("sound-button");
 let counter = 0;
 let audio = null;
 let isPlaying = false; // Track playing state manually
-
-clickButton.addEventListener("click", function () {
-  counter++;
-  clickDisplayer.innerHTML = counter;
-});
+let iceCreamImg = document.getElementById("icecream-img");
 
 soundButton.addEventListener("click", function () {
   // Initialize audio if it doesn't exist

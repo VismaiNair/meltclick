@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Google+Sans"
+    />
+    <title>MeltClick</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom, #2c3e50, #34495e);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card {
+        background: linear-gradient(to bottom, #2c3e50, #34495e);
+        overflow: hidden;
+        font-family: "Google Sans", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        padding: 3rem;
+        text-align: center;
+      }
+
+      button {
+        padding: 1rem;
+        margin: 1rem;
+        background-color: #1da58a;
+        border-radius: 3rem 2rem 3rem 2rem;
+        border: none;
+        font-family: "Google Sans", sans-serif;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Game Over</h1>
+      <p>Your ice cream has melted!</p>
+      <p>But don't worry, you can always try again.</p>
+      <button onclick="window.location.href = 'game.html'">
+        Play the Game
+      </button>
+      <canvas id="rainCanvas"></canvas>
+    </div>
+    <script>
+      const canvas = document.getElementById("rainCanvas");
+      const ctx = canvas.getContext("2d");
+
+      // Set canvas size
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      // Rain particles array
+      const raindrops = [];
+      const numDrops = 200;
+
+      // Raindrop class
+      class Raindrop {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.speed = Math.random() * 3 + 2;
+          this.length = Math.random() * 10 + 10;
+        }
+
+        update() {
+          this.y += this.speed;
+
+          // Reset raindrop when it goes off screen
+          if (this.y > canvas.height) {
+            this.y = -this.length;
+            this.x = Math.random() * canvas.width;
+          }
+        }
+
+        draw() {
+          ctx.strokeStyle = "rgba(174, 194, 224, 0.6)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(this.x, this.y);
+          ctx.lineTo(this.x, this.y + this.length);
+          ctx.stroke();
+        }
+      }
+
+      // Create raindrops
+      for (let i = 0; i < numDrops; i++) {
+        raindrops.push(new Raindrop());
+      }
+
+      // Animation loop
+      function animate() {
+        // Clear canvas with slight transparency for trail effect
+        ctx.fillStyle = "rgba(44, 62, 80, 0.1)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Update and draw raindrops
+        raindrops.forEach((drop) => {
+          drop.update();
+          drop.draw();
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      // Handle window resize
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+
+      // Start animation
+      animate();
+    </script>
+  </body>
+</html>

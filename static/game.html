@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Google+Sans"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <title>Heatclick</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <link rel="stylesheet" href="wind-animation.css" />
+    <script src="wind-animation.js"></script>
+  </head>
+  <body>
+    <img id="sun-img" src="sun.svg" height="500px" width="500px" />
+    <nav>
+      <h1>Heatclick</h1>
+      <div>
+        <button id="click-button">Click for Fan</button>
+        <button id="sound-button" class="material-symbols-outlined">
+          music_off
+        </button>
+      </div>
+    </nav>
+    <div class="info">
+      <p>Total clicks: <span id="clicks"></span></p>
+      <p>Clicks Per Second: <span id="PPS"></span></p>
+      <p>Ice Cream Scoops Left: <span id="level"></span></p>
+    </div>
+    <img id="icecream-img" />
+    <img id="lightningBolt" src="lightning-bolt.png" style="display:none;" />
+    <script src="scripts/script.js" type="module"></script>
+    <p>Made with <span class="material-symbols-outlined">favorite</span></p>
+  </body>
+</html>
