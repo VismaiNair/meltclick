@@ -1,5 +1,5 @@
 :root {
-    --game-duration: 15s;
+    --game-duration: 30s;
 }
 
 @keyframes move-sun {
