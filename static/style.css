@@ -1,0 +1,43 @@
+:root {
+    --game-duration: 15s;
+}
+
+@keyframes move-sun {
+  0% {
+    top: 0vh;
+  }
+  50% {
+    top: 50vh;
+  }
+  100% {
+    top: 100vh;
+  }
+}
+
+@keyframes change-sky {
+  0% {
+    background-color: rgba(158, 214, 249, 1);
+  }
+  100% {
+    background-color: rgba(0, 0, 0, 1);
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: var(--game-duration) change-sky linear infinite;
+  font-family: "Google Sans", sans-serif;
+}
+
+button {
+    font-family: "Google Sans", sans-serif;
+}
+
+#sun-img {
+  z-index: -50;
+  animation: var(--game-duration) move-sun ease-in-out infinite;
+  position: absolute;
+}
